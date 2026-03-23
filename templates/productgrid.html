@@ -1,0 +1,116 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Kleidung | TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+
+      <div class="ProductGridContainer">
+        
+        <!-- ADMIN BEREICH: Neues Produkt anlegen -->
+        <!-- Dieser Button ist nur für eingeloggte Admins sichtbar -->
+        {% if user and user.role == 'admin' %}
+          <div style="text-align: right; margin-bottom: 10px; margin-right: 20px;">
+            <a href="/product/add" style="
+                background-color: #554eb4; 
+                color: white; 
+                padding: 10px 20px; 
+                text-decoration: none; 
+                font-weight: bold;
+                border: 2px solid none;
+                font-size: 0.9rem;
+                transition: all 0.2s ease-in-out;
+                display: inline-block;
+              "
+              onmouseover="this.style.backgroundColor='white'; this.style.color='black';"
+              onmouseout="this.style.backgroundColor='black'; this.style.color='white';"
+            >
+              + Neues Produkt
+            </a>
+          </div>
+        {% endif %}
+        <!-- ENDE ADMIN BEREICH -->
+
+
+        <!-- Filter Bereich -->
+        <div class="ProductGridFilter">
+          <div class="FilterButton">
+            <input class="filter" type="checkbox" id="filter" />
+            <label for="filter">Filter {% if currentFilter %}: {{ currentFilter|capitalize }}{% endif %}</label>
+            
+            <div class="GridFilterWindow">
+              <h1>Kategorien</h1>
+              <div class="FilterOptions">
+                
+                <!-- Option: Alle Anzeigen -->
+                <div class="FilterOption">
+                  <a href="/productgrid.html" style="text-decoration: none; color: black; display: block; width: 100%;">
+                    <label class="container" style="cursor: pointer; font-weight: {% if not currentFilter %}bold{% else %}normal{% endif %};">
+                      Alle Produkte
+                    </label>
+                  </a>
+                </div>
+
+                <!-- Option: T-Shirts -->
+                <div class="FilterOption">
+                  <a href="/productgrid.html?category=tshirt" style="text-decoration: none; color: black; display: block; width: 100%;">
+                    <label class="container" style="cursor: pointer; font-weight: {% if currentFilter == 'tshirt' %}bold{% else %}normal{% endif %};">
+                      T-Shirts
+                    </label>
+                  </a>
+                </div>
+
+                <!-- Option: Hoodies -->
+                <div class="FilterOption">
+                  <a href="/productgrid.html?category=hoodie" style="text-decoration: none; color: black; display: block; width: 100%;">
+                    <label class="container" style="cursor: pointer; font-weight: {% if currentFilter == 'hoodie' %}bold{% else %}normal{% endif %};">
+                      Hoodies
+                    </label>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamisches Grid -->
+        <div class="ProductGrid">
+          
+          {% if products.length == 0 %}
+            <div style="padding: 20px; text-align: center; width: 100%;">
+              <p>Aktuell sind keine Produkte in dieser Kategorie verfügbar.</p>
+              <a href="/productgrid.html" style="text-decoration: underline;">Alle anzeigen</a>
+            </div>
+          {% else %}
+
+            {% for product in products %}
+              <!-- Link zur Detailseite -->
+              <a href="/product/{{ product.id }}">
+                <div class="ProductGridElement">
+                  <!-- Bild -->
+                  <img
+                    class="ProductGridImage ProductGridNormalImage"
+                    src="{{ product.image }}"
+                    alt="{{ product.name }}"
+                  />
+                  <!-- Hoverbild -->
+                  <img
+                    class="ProductGridImage ProductGridHoverImage"
+                    src="{{ product.imageBack }}"
+                    alt="{{ product.name }} Hover"
+                  />
+
+                  <div class="PDescription">
+                    <p class="ClothName">{{ product.name }}</p>
+                    <p class="Price">{{ product.price.toFixed(2) }} €</p>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+
+          {% endif %}
+
+        </div>
+      </div>
+
+{% endblock %}

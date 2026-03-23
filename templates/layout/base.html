@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="DE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>{% block title %}TRIPPY TROOPERS{% endblock %}</title>
+
+    <link href="/css/style.css" rel="stylesheet" type="text/css" />
+    <link rel="icon" type="image/png" href="/images/FavIcon.png" />
+  </head>
+  <body>
+
+    {% include "partials/header.html" %}
+
+    <div class="mainContainer">
+
+      {% block content %}
+      {% endblock %}
+    </div>
+
+    {% include "partials/footer.html" %}
+
+  </body>
+</html>

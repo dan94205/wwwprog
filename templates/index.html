@@ -1,0 +1,81 @@
+{% extends "layout/base.html" %}
+
+{% block title %}TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+
+<div class="startPage">
+    <div><h3>Rabatt-Code: Shroomer</h3></div>
+    
+    <div class="release_container">
+      <h1>Neuerscheinungen</h1>
+      
+      <div id="_newRelease">
+        
+        {% for product in products %}
+          <!-- anzeigen von max 4 produkten -->
+          {% if loop.index <= 4 %}
+            
+            <!-- ID aus der datenbank -->
+            <a href="/product/{{ product.id }}">
+              <div class="ProductGridElement">
+                <!-- to-do: bild für hovern anpassen, sobald datenbank komplett ist -->
+                <img
+                  class="ProductGridImage ProductGridNormalImage"
+                  src="{{ product.image }}"
+                  alt="{{ product.name }}"
+                />
+                <img
+                  class="ProductGridImage ProductGridHoverImage"
+                  src="{{ product.imageBack }}"
+                  alt="{{ product.name }}"
+                />
+                <div class="PDescription">
+                  <p class="ClothName">{{ product.name }}</p>
+                  <p class="Price" style="font-size: 0.9em; color: gray;">{{ product.price }} €</p>
+                </div>
+              </div>
+            </a>
+
+          {% endif %}
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <div class="gender_container">
+      <!-- link zu productgrid -->
+      <a href="/productgrid.html?category=tshirt">
+        <div class="ProductGridElement">
+          <img
+            class="ProductGridImage ProductGridNormalImage"
+            src="/images/Mockups/FrontLogoColorfulShirt.png"
+            alt="tshirtTEMP"
+          />
+          <img
+            class="ProductGridImage ProductGridHoverImage"
+            src="/images/Mockups/BackLogoColorfulShirt.png"
+            alt="tshirtTEMP"
+          />
+          <p class="ClothName">T-Shirts entdecken</p>
+        </div>
+      </a>
+      <a href="/productgrid.html?category=hoodie">
+        <div class="ProductGridElement">
+          <img
+            class="ProductGridImage ProductGridNormalImage"
+            src="/images/Mockups/ToadFrontHoodie.png"
+            alt="tshirtTEMP"
+          />
+          <img
+            class="ProductGridImage ProductGridHoverImage"
+            src="/images/Mockups/ToadBackHoodie.png"
+            alt="tshirtTEMP"
+          />
+          <p class="ClothName">Hoodies entdecken</p>
+        </div>
+      </a>
+    </div>
+</div>
+
+{% endblock %}

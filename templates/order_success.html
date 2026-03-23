@@ -1,0 +1,22 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Vielen Dank! | TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+<div class="mainContainer" style="text-align: center; padding: 60px 20px;">
+  
+  <h1 style="color: var(--SecondaryColor); font-size: 3rem; margin-bottom: 10px;">Vielen Dank!</h1>
+  <p style="font-size: 1.2rem;">Deine Bestellung <strong>#{{ order.id }}</strong> wurde erfolgreich aufgenommen.</p>
+  
+  <div style="margin: 40px auto; border: 2px solid #eee; padding: 30px; max-width: 400px; border-radius: 20px;">
+    <p style="font-size: 1.1rem; margin-bottom: 10px;">
+      <strong>Gesamtsumme:</strong> <span style="color: var(--SecondaryColor);">{{ order.total_price.toFixed(2) }} €</span>
+    </p>
+    <p style="color: gray;">Bestelldatum: {{ order.created_at }}</p>
+  </div>
+
+  <a href="/productgrid.html" style="text-decoration: underline; color: black; font-weight: bold;">
+    ← Weiter shoppen
+  </a>
+</div>
+{% endblock %}

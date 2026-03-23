@@ -1,0 +1,58 @@
+{% extends "layout/base.html" %}
+
+{% block title %}TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+      <div class="ContactContentContainer">
+        <div class="ContactContainer">
+          <form action="https://mi.hs-flensburg.de/echo.php">
+            <h3>
+              Du hast eine Frage oder ein anderes Anliegen? Kontaktiere uns
+              gerne!
+            </h3>
+            <input
+              type="text"
+              id="fname"
+              name="firstname"
+              placeholder="Max Mustermann"
+              aria-label="Name"
+            />
+            <input
+              type="email"
+              id="lname"
+              name="email"
+              placeholder="max@muster.mann*"
+              required
+              aria-label="Email"
+              required
+              aria-required="true"
+            />
+            <textarea
+              id="subject"
+              name="subject"
+              placeholder="Nachricht"
+              style="height: 200px"
+              required
+              aria-label="Betreff"
+              required
+              aria-required="true"
+            ></textarea>
+            <div class="ContactDatenschutz">
+              <input
+                type="checkbox"
+                required
+                aria-label="Datenschutzbestimmungen akzeptieren"
+                required
+                aria-required="true"
+              />
+              <label class="CheckboxText"
+                >Ich habe die Datenschutzbestimmungen gelesen und zur Kenntnis
+                genommen.
+              </label>
+            </div>
+            <input type="submit" value="Senden" aria-label="Senden" />
+          </form>
+        </div>
+        <img class="ContactLogo" src="images/Logo.png" alt="Shroomer" />
+      </div>
+{% endblock %}

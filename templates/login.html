@@ -1,0 +1,52 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Login | TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+<div class="mainContainer" style="max-width: 400px; margin: 50px auto; padding: 20px; text-align: center;">
+  
+  <h1>Login</h1>
+  
+  <!-- Fehlermeldung anzeigen -->
+  {% if error %}
+    <div style="background-color: #ffe6e6; color: red; padding: 10px; margin-bottom: 20px; border: 1px solid red;">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <form action="/login" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+    
+    <div>
+      <input 
+        type="email" 
+        name="email" 
+        placeholder="E-Mail Adresse" 
+        required
+        value="{{ email }}"
+        style="width: 100%; padding: 10px; font-size: 1rem;"
+      >
+    </div>
+
+    <div>
+      <input 
+        type="password" 
+        name="password" 
+        placeholder="Passwort" 
+        required
+        style="width: 100%; padding: 10px; font-size: 1rem;"
+      >
+    </div>
+
+    <button type="submit" style="background: black; color: white; padding: 12px; font-size: 1rem; cursor: pointer; border: none;">
+      Einloggen
+    </button>
+
+  </form>
+
+  <!-- HIER IST DIE VERBINDUNG ZUR REGISTRIERUNG -->
+  <p style="margin-top: 20px; font-size: 0.9rem;">
+    Noch kein Konto? <a href="/register" style="text-decoration: underline; color: blue;">Jetzt registrieren</a>
+  </p>
+
+</div>
+{% endblock %}

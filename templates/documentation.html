@@ -1,0 +1,1010 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Dokumentation | TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+
+<style>
+  /* Importiert die Variablen und Fonts, falls nicht schon im Base-Layout geladen */
+  /* Da es ein Template ist, greifen die globalen CSS-Dateien normalerweise, 
+     aber hier wird das spezifische Doku-Layout definiert */
+
+  .doku-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    font-family: "Roboto", sans-serif;
+    line-height: 1.6;
+    color: var(--black, #36383f);
+    text-align: left; /* Überschreibt zentriertes Layout falls nötig */
+  }
+
+  /* Header Bereich */
+  .doku-header {
+    border-bottom: 2px solid var(--SecondaryColor, #050139);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+  }
+
+  .doku-header h1 {
+    font-family: "Arvo", sans-serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--SecondaryColor, #050139);
+  }
+
+  .doku-header h2 {
+    font-family: "Arvo", sans-serif;
+    font-size: 1.5rem;
+    color: var(--gray, #85888c);
+    border: none;
+  }
+
+  /* Meta-Box (Autoren etc.) */
+  .doku-meta {
+    background-color: var(--white, #f9f9f9);
+    padding: 20px;
+    border-left: 5px solid var(--SecondaryColor, #050139);
+    margin-bottom: 40px;
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* Inhaltsverzeichnis (TOC) im "Trippy"-Style */
+  .toc {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 50px;
+    
+    /* Dein spezifischer Border-Style */
+    border: 2px solid var(--SecondaryColor, #050139);
+    border-radius: 20px;
+    border-bottom-left-radius: 0;
+  }
+
+  .toc h3 { 
+    margin-top: 0; 
+    font-family: "Arvo", sans-serif;
+    color: var(--SecondaryColor, #050139);
+  }
+
+  .toc ul { 
+    list-style: none; 
+    padding-left: 0; 
+  }
+
+  .toc li { 
+    margin-bottom: 8px; 
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 2px;
+  }
+
+  .toc a { 
+    text-decoration: none; 
+    color: var(--black, #36383f); 
+    font-weight: 500;
+    display: block;
+  }
+
+  .toc a:hover { 
+    color: var(--SecondaryColor, #050139); 
+    font-weight: bold;
+  }
+
+  /* Content Sections */
+  section { 
+    margin-bottom: 60px; 
+    scroll-margin-top: 120px; /* Offset für fixen Header falls vorhanden */
+  }
+
+  h2 { 
+    font-family: "Arvo", sans-serif;
+    font-size: 2rem; 
+    border-bottom: 1px solid var(--SecondaryColor, #050139); 
+    padding-bottom: 10px; 
+    margin-top: 0; 
+    color: var(--SecondaryColor, #050139);
+  }
+
+  h3 { 
+    font-family: "Arvo", sans-serif;
+    font-size: 1.4rem; 
+    margin-top: 30px; 
+    color: var(--SecondaryColor, #050139);
+  }
+
+  p, li {
+    font-size: 1.1rem;
+  }
+
+  .doku-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin: 20px 0; 
+    font-size: 1rem; 
+  }
+
+  .doku-table th, .doku-table td { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: left; 
+  }
+
+  .doku-table th { 
+    background-color: var(--SecondaryColor, #050139); 
+    color: white; 
+    font-family: "Arvo", sans-serif;
+  }
+
+  .doku-table tr:nth-child(even) { 
+    background-color: var(--white, #f9f9f9); 
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 250px;
+    background-color: #f0f0f0;
+    border: 2px dashed var(--gray, #85888c);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--SecondaryColor, #050139);
+    margin: 30px 0;
+    font-weight: bold;
+    font-family: "Arvo", sans-serif;
+  }
+
+
+  code {
+    background-color: #f4f4f4;
+    color: #d63384; 
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9em; 
+  }
+
+  pre {
+    background-color: #f9f9f9; 
+    color: #333;              
+    
+    border-left: 5px solid var(--SecondaryColor, #050139);   
+    padding: 15px 20px;
+    margin: 25px 0;
+    border-radius: 0 5px 5px 0; 
+    overflow-x: auto;           
+    font-family: Consolas, "Courier New", monospace;
+    line-height: 1.5;
+  }
+
+  pre code {
+    background-color: transparent;
+    color: inherit; 
+    padding: 0;
+    border: none;
+    font-size: 0.95rem;
+  }
+</style>
+
+<div class="doku-container">
+
+  <!-- Header -->
+  <div class="doku-header">
+    <h1>Projektdokumentation</h1>
+    <h2>Web-Anwendung "Trippy Troopers"</h2>
+  </div>
+
+  <div class="doku-meta">
+    <p><strong>Modul:</strong> WWW-Programmierung (Wintersemester 2025/26)</p>
+    <p><strong>Dozent:</strong> Tobias Hiep</p>
+    <p><strong>Vorgelegt von:</strong></p>
+    <ul>
+      <li>Daniel Klessa (dakl1911) (Matrikelnummer: 800166)</li>
+
+    </ul>
+  </div>
+
+    
+<!-- Inhaltsverzeichnis -->
+  <div class="toc">
+    <h3>Inhaltsverzeichnis</h3>
+    <ul>
+      <li><a href="#kap1">1. Einleitung & Zielsetzung</a></li>
+      <li><a href="#kap2">2. Funktionsumfang</a></li>
+      <li><a href="#kap3">3. Aufbau der Datenbank</a></li>
+      <li><a href="#kap4">4. Aufbau der Anwendung (Architektur)</a></li>
+      <li><a href="#kap5">5. URL-Struktur & Routing</a></li>
+      <li><a href="#kap6">6. Progressive Enhancement & Threatmoddeling</a></li>
+      <li><a href="#kap7">7. Projekttagebuch</a></li>
+      <li><a href="#kap8">8. Herausforderungen & Lösungen</a></li>
+      <li><a href="#kap9">9. Aufgabenteilung</a></li>
+      <li><a href="#kap10">10. Kolophon & Ressourcen</a></li>
+      <li><a href="#kap11">11. Erklärung zu Nutzungsrechten</a></li>
+    </ul>
+  </div>
+
+  
+
+      
+<!-- 1. Einleitung -->
+  <section id="kap1">
+    <h2>1. Einleitung & Zielsetzung</h2>
+    <h3>Die Person / Firma</h3>
+    <p>
+      "Trippy Troopers" ist ein fiktives Modelabel, dessen Designs von <strong>Leonie Deuschle</strong> entworfen wurden. 
+      Inspiriert von ihrer Leidenschaft für die <strong>Rave- und Festivalkultur</strong>, spezialisiert sich die Marke auf Streetwear mit psychedelischen Motiven. 
+      Der Ansatz ist dabei inklusiv: Die Zielgruppe ist nicht auf ein bestimmtes Alter oder Geschlecht beschränkt, sondern richtet sich an <strong>jeden</strong>, der Wert auf Individualität und expressive Mode legt.
+    </p>
+
+  
+    
+    <h3>Aufgabe der Site</h3>
+    <p>
+      Grundlegend sollen die in den Laboren bearbeiteten Themen, auf die Trippy Tropper Seite aus dem vorherigen Modul: Frontend-Design angewandt werden. Dabei soll besonders
+      viel Wert auf die Architektur und Lesbarkeit gegeben werden. 
+    </p>
+    <ul>
+      <li><strong>Architektur & Datenhaltung:</strong> Ablösung statischer Inhalte durch eine dynamische <strong>SQLite-Datenbank</strong> und Strukturierung des Codes nach dem <strong>MVC-Muster</strong> (Model-View-Controller).</li>
+      
+      <li><strong>Templating & Wartbarkeit:</strong> Einsatz der Template-Engine <strong>Nunjucks</strong> zur Modularisierung des Frontends (Template-Vererbung, Partials) und zur Vermeidung von Code-Redundanz (DRY-Prinzip).</li>
+      
+      <li><strong>Zustandsverwaltung (State):</strong> Implementierung eines eigenen Session-Managements, um Nutzerdaten (Warenkorb, Login-Status) über mehrere HTTP-Anfragen hinweg persistent zu halten.</li>
+      
+      <li><strong>Robustheit (Progressive Enhancement):</strong> Die Anwendung soll so konzipiert sein, dass essenzielle Funktionen (Navigation, Formulare, Kaufabwicklung) rein serverseitig verarbeitet werden und keine Abhängigkeit von clientseitigem JavaScript besteht.</li>
+    </ul>
+  </section>
+
+  <!-- 2. Funktionsumfang -->
+  <section id="kap2">
+    <h2>2. Funktionsumfang</h2>
+    
+    <h3>Features für Besucher & Kunden</h3>
+    <ul>
+      <li><strong>Produktkatalog:</strong> Dynamische Übersicht aller Artikel mit Filtermöglichkeit nach Kategorien (Hoodie/T-Shirt).</li>
+      <li><strong>Warenkorb:</strong> Artikel können in einen session-basierten Warenkorb gelegt und entfernt werden. Die Gesamtsumme wird automatisch berechnet und die Menge der Artikel wird global im Header angezeigt.</li>
+      <li><strong>Benutzerkonto:</strong> Besucher können sich registrieren und anschließend mit E-Mail und Passwort anmelden.</li>
+      <li><strong>Bestellabwicklung:</strong> Bestellung soll serverseitig in der Datenbank verarbeitet werden.</li>
+    </ul>
+
+    <h3>Features für Administratoren</h3>
+    <ul>
+      <li><strong>Authentifizierung:</strong> Geschützter Login-Bereich. Admin-Rechte werden über ein rollenbasiertes System (RBAC) vergeben.</li>
+      <li><strong>Produkt-Management (CRUD):</strong>
+        <ul>
+          <li>Anlegen: Neue Produkte inkl. Bildpfaden und Kategorien hinzufügen.</li>
+          <li>Bearbeiten: Bestehende Produktdaten aktualisieren.</li>
+          <li>Löschen: Produkte aus dem Sortiment entfernen (mit Sicherheitsabfrage).</li>
+        </ul>
+      </li>
+      <li><strong>Validierung:</strong> Das System prüft alle Eingaben auf Plausibilität (z.B. Preis > 0, korrekte Dateiendungen) und gibt bei Fehlern visuelles Feedback.</li>
+      <li><strong>Bestellabwicklung:</strong> Bestellung soll serverseitig in der Datenbank verarbeitet werden.</li>
+    </ul>
+  </section>
+
+<!-- 3. Datenbank -->
+  <section id="kap3">
+    <h2>3. Aufbau der Datenbank</h2>
+    <p>
+      Als Datenbank wird <strong>SQLite</strong> (<code>data/products.sqlite</code>) verwendet. 
+      Das Datenmodell basiert auf zwei zentralen Tabellen: 
+      <strong><code>products</code></strong> für das Warensortiment und 
+      <strong><code>users</code></strong> für die Verwaltung von Nutzern und Administratoren.
+      Um Nutzer und Admins zu trennen, wurde nicht eine weitere Tabelle erstellt, sondern eine Spalte (Role)
+      hinzugefügt.
+    </p>
+
+<h3>Schema Definition</h3>
+    <ul>
+      <li><code>products</code>: Sortiment (Name, Preis, Bilder, Kategorie).</li>
+      <li><code>users</code>: Accounts (Email, Passwort-Hash, Rolle).</li>
+      <li><strong><code>orders</code></strong> : Kopfdaten einer Bestellung (User-ID, Gesamtsumme, Datum).</li>
+      <li><strong><code>order_items</code></strong> : Verknüpfungstabelle, die speichert, welches Produkt wie oft und zu welchem Preis in einer Bestellung enthalten war (1-zu-n Beziehung).</li>
+    </ul>
+  </section>
+
+ <!-- 4. Architektur -->
+  <section id="kap4">
+    <h2>4. Aufbau der Anwendung (Architektur)</h2>
+    <p>
+      Das Backend wurde mit <strong>Deno</strong> realisiert. Die Architektur folgt dem <strong>MVC-Muster</strong> 
+      (Model-View-Controller) zur sauberen Trennung von Aufgaben.
+    </p>
+
+    <ul>
+      <li><strong>src/app.js:</strong> Server-Einstiegspunkt, Middleware-Init (Session).</li>
+      <li><strong>src/routes.js:</strong> Konfiguration aller URL-Patterns.</li>
+      <li><strong>src/router.js:</strong> Dispatcher, der URLs an Controller weiterleitet.</li>
+      <li><strong>src/pages/controller.js:</strong> Geschäftslogik, Steuerung des Ablaufs.</li>
+      <li><strong>src/pages/model.js:</strong> Datenzugriffsschicht (SQL Queries).</li>
+      <li><strong>src/service/:</strong> Hilfsmodule für Auth, Validierung, Rendering und Session.</li>
+    </ul>
+
+    <h3>Exemplarischer Ablauf 1: User Journey (Login & Kauf)</h3>
+
+    <h4>1.app.js</h4>
+    <p>
+      Jede HTTP-Anfrage erreicht zunächst die <code>app.js</code>. Statische Ressourcen (Bilder, CSS) werden hier direkt gefiltert und ausgeliefert. Für alle anderen Anfragen wird der Kontext initialisiert und die Session-Middleware ausgeführt, bevor das Routing beginnt.
+    </p>
+    <pre><code>/* src/app.js */
+export const handleRequest = async (request) => {
+  // 1. Statische Dateien prüfen (Early Return)
+  const response = await serveDir(request, { fsRoot: "./public", quiet: true });
+  if (response.status !== 404) return response;
+
+  const ctx = new Context(request);
+
+  // 2. Middleware: Session-Daten laden, bevor der Router übernimmt
+  handleSession(ctx); 
+
+  try {
+    // 3. Delegation an den Router
+    await router(ctx);
+  } ...
+};</code></pre>
+
+    <h4>2. router.js</h4>
+    <p>
+      Der Router iteriert durch die Konfiguration (<code>routes.js</code>) und prüft URL sowie HTTP-Methode. Er fungiert als Dispatcher, der die Anfrage an die passende Controller-Funktion delegiert und auf Admin-Privilegien prüft. 
+    </p>
+    <pre><code>/* src/router.js */
+export const router = async (ctx) => {
+  const url = ctx.url;
+
+  for (const route of routes) {
+    const match = route.pattern.exec(url);
+    
+    if (match) {
+      if (route.role === 'admin') {
+        // Prüfen: Admin
+        if (!ctx.session.user || ctx.session.user.role !== 'admin') {
+          console.warn("Unbefugter Zugriff blockiert durch Router!");
+          // Redirect zum Login
+          ctx.status = 303;
+          ctx.headers.set("Location", "/login");
+          return; // Abbruch! Controller wird gar nicht erst gerufen.
+        }
+      }
+
+      const handler = route[ctx.request.method];     
+      if (handler) {
+        await handler(ctx, match.pathname.groups);
+        return; 
+      }
+    }
+  }
+
+  controller.notFoundPage(ctx);
+};
+}</code></pre>
+
+    <h4>3. controller.js</h4>
+    <p>
+      Der Nutzer sendet das Login-Formular (POST). Im Controller werden Daten verarbeitet. Da Datenbankzugriffe und Hashing Zeit benötigen, wird <code>async/await</code> verwendet, um den Server nicht zu blockieren.
+    </p>
+    <pre><code>/* src/pages/controller.js */
+export const login = async (ctx) => {
+  const body = await ctx.request.formData();
+  
+  // Model & Auth-Service: User laden und Hash vergleichen
+  const user = model.getUserByEmail(email);
+  const isValid = user && await verifyPassword(password, user.password_hash);
+
+  if (isValid) {
+    // State-Update: User in die Session schreiben
+    ctx.session.user = { id: user.id, email: user.email, role: user.role };
+    
+    // Antwort: Redirect zur Startseite
+    ctx.status = 303;
+    ctx.headers.set("Location", "/");
+  }
+};</code></pre>
+
+    <h4>4. Warenkorb</h4>
+    <p>
+      Beim Hinzufügen eines Artikels (<code>addToCart</code>) erfolgt zunächst kein Datenbankzugriff. Stattdessen wird das JavaScript-Objekt innerhalb der Session direkt manipuliert. Da die Session im Arbeitsspeicher des Servers liegt und über die Session-ID mit dem Client verknüpft ist, bleibt der Warenkorb über mehrere Seitenaufrufe hinweg erhalten.
+    </p>
+    <pre><code>/* src/pages/controller.js - addToCart */
+
+// Zugriff auf das Session-Objekt im RAM
+const cart = ctx.session.cart;
+
+// Logik: Menge erhöhen oder neu hinzufügen
+const existingItem = cart.items.find(item => item.product.id == id);
+
+if (existingItem) {
+  existingItem.quantity += quantity; 
+} else {
+  cart.items.push({ product: product, quantity: quantity });
+}</code></pre>
+
+    <h4>5. Checkout & Datenbank-Transaktion</h4>
+    <p>
+      Sobald der Nutzer den Kauf bestätigt, müssen die flüchtigen Daten aus dem Arbeitsspeicher (Session) in persistente Datenbank-Einträge überführt werden.
+    </p>
+    <p>
+      Die Funktion <code>completeOrder</code> sammelt die Adressdaten, ruft das Model auf und leert anschließend den Warenkorb in der Session, um den Status zurückzusetzen.
+    </p>
+    <pre><code>/* src/pages/controller.js */
+export const completeOrder = async (ctx) => {
+  // ... Daten validieren ...
+  try {
+    // Übergabe an das Model (Schreiben in DB)
+    const orderId = model.createOrder(userId, cart, customerData);
+
+    // Session Reset: Warenkorb leeren
+    ctx.session.cart = { items: [], shipping: 2.99, subtotal: 0, total: 0 };
+
+    // Weiterleitung zur Erfolgsseite
+    ctx.headers.set("Location", `/checkout/success/${orderId}`);
+  } ...
+};</code></pre>
+
+    <p>
+      Die Transaktion wird manuell mittels SQL-Befehlen gesteuert. 
+    </p>
+    <pre><code>/* src/pages/model.js */
+export const createOrder = (userId, cart, customerData) => {
+  const dbConn = db.connection();
+  
+  // 1. Transaktion starten
+  dbConn.prepare("BEGIN").run();
+
+  try {
+    // 2. Kopfdaten schreiben (orders Tabelle)
+    // Fix: Runden auf 2 Nachkommastellen gegen Floating-Point-Fehler
+    const totalPrice = Math.round(cart.total * 100) / 100;
+    
+    const info = dbConn.prepare("INSERT INTO orders ...").run({
+      userId, totalPrice, ...customerData
+    });
+    const orderId = info.lastInsertRowid;
+
+    // 3. Positionen schreiben (order_items Tabelle)
+    for (const item of cart.items) {
+      dbConn.prepare("INSERT INTO order_items ...").run({
+        orderId, productId: item.product.id, ...
+      });
+    }
+
+    // 4. Alles erfolgreich -> Festschreiben
+    dbConn.prepare("COMMIT").run();
+    return orderId;
+
+  } catch (error) {
+    // 5. Fehler -> Alles rückgängig machen
+    dbConn.prepare("ROLLBACK").run();
+    throw error;
+  }
+};</code></pre>
+
+    <h3>Exemplarischer Ablauf 2: Admin Journey (Daten-Update)</h3>
+
+
+    <h4>1. router.js</h4>
+    <p>
+      Der Admin ruft die URL <code>/product/1/edit</code> auf. Bevor der Controller aktiv wird, greift die Sicherheitskonfiguration des Routers. Da die Route mit der Eigenschaft <code>role: 'admin'</code> markiert ist, prüft der Router das Session-Objekt.
+    </p>
+    <pre><code>/* src/routes.js (Konfiguration) */
+{ 
+  pattern: productEditPattern, 
+  GET: ..., 
+  POST: ...,
+  role: 'admin' // Markierung: Nur für Admins
+}
+
+/* src/router.js (Prüfung) */
+if (route.role === 'admin') {
+  // Ist der User eingeloggt UND hat er die Rolle 'admin'?
+  if (!ctx.session.user || ctx.session.user.role !== 'admin') {
+     // Falls nein: Abbruch und Redirect zum Login
+     ctx.status = 303; 
+     ctx.headers.set("Location", "/login");
+     return;
+  }
+}</code></pre>
+
+    <h4>2. Controller (GET)</h4>
+    <p>
+      Nach erfolgreicher Autorisierung ruft der Controller die aktuellen Daten des Produkts aus der Datenbank ab, um das Formular vorzubelegen. Admin muss also nicht alle Daten neu eingeben.
+    </p>
+    <pre><code>/* src/pages/controller.js */
+export const editProductPage = (ctx, id) => {
+  const product = model.get(id); // Laden der Bestandsdaten
+
+  // Rendern des Formulars mit den existierenden Daten
+  renderPage(ctx, "product_form.html", {
+    formAction: `/product/${id}/edit`, 
+    formData: product 
+  });
+};</code></pre>
+
+    <h4>3. Controller (POST)</h4>
+    <p>
+      Der Admin ändert den Preis und speichert. Die eingehenden Daten (<code>FormData</code>) werden nicht direkt weiterverarbeitet, sondern zunächst an den Validierungs-Service übergeben. Dieser reinigt die Daten (z.B. Entfernen von Whitespace, Umwandlung von Komma in Punkt beim Preis) und prüft auf Regelkonformität.
+    </p>
+    <pre><code>/* src/pages/controller.js */
+export const updateProduct = async (ctx, id) => {
+  const body = await ctx.request.formData();
+  
+  // Validierungsservice aufrufen
+  // Rückgabe: 'errors' (Liste von Fehlern) und 'data' (bereinigtes Objekt)
+  const { errors, data } = validateProductData(Object.fromEntries(body));
+
+  if (Object.keys(errors).length > 0) {
+    // Bei Fehlern: Formular erneut anzeigen (mit Fehlermeldungen)
+    return renderFormError(...);
+  }
+
+  // Nur valide Daten erreichen das Model
+  model.update(id, data);
+  // ...
+};</code></pre>
+
+    <h4>4. Model</h4>
+    <p>
+      Das Model führt schließlich die SQL-Operation aus. Hierbei werden konsequent <strong>Prepared Statements</strong> verwendet, um SQL-Injection zu verhindern. Die bereinigten Werte werden in die Platzhalter eingesetzt.
+    </p>
+    <pre><code>/* src/pages/model.js */
+export const update = (id, data) => {
+  const sql = `
+    UPDATE products
+    SET name = :name, category = :category, price = :price, ...
+    WHERE id = :id;
+  `;
+
+  // Sichere Bindung der Parameter
+  db.connection().prepare(sql).run({
+    id,
+    name: data.name,
+    price: data.price,
+    // ...
+  });
+};</code></pre>
+  </section>
+
+<!-- 5. Routing -->
+  <section id="kap5">
+    <h2>5. URL-Struktur & Routing</h2>
+      <h3>Bezüglich der Benennung der URLS:</h3>
+      <p>Strukturierung der URLS sind größtenteils von dem Labor HTML inspiriert. Productgrid wurde gewählt, um Flüchtigkeitsfehler beim Programmieren zu vermeiden. (products != product)</p>     
+    <table class="doku-table">
+
+      <thead>
+        <tr>
+          <th>URL-Pfad</th>
+          <th>Methode</th>
+          <th>Funktion</th>
+          <th>Zugriff</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>/</td><td>GET</td><td>Startseite</td><td>Alle</td></tr>
+        <tr><td>/productgrid.html</td><td>GET</td><td>Produktübersicht (Filterbar)</td><td>Alle</td></tr>
+        <tr><td>/product/:id</td><td>GET</td><td>Detailansicht</td><td>Alle</td></tr>
+        <tr><td>/cart.html</td><td>GET</td><td>Warenkorb anzeigen</td><td>Alle</td></tr>
+        <tr><td>/cart/add/:id</td><td>POST</td><td>Produkt in Warenkorb legen</td><td>Alle</td></tr>
+        <tr><td>/login</td><td>GET/POST</td><td>Login Prozess</td><td>Gast</td></tr>
+        <tr><td>/register</td><td>GET/POST</td><td>Neuen User registrieren</td><td>Gast</td></tr>
+        <tr><td>/logout</td><td>GET</td><td>Logout</td><td>User</td></tr>
+        <tr><td>/product/add</td><td>GET/POST</td><td>Produkt anlegen</td><td><strong>Admin</strong></td></tr>
+        <tr><td>/product/:id/edit</td><td>GET/POST</td><td>Produkt bearbeiten</td><td><strong>Admin</strong></td></tr>
+        <tr><td>/product/:id/delete</td><td>POST</td><td>Produkt löschen</td><td><strong>Admin</strong></td></tr>
+      </tbody>
+      
+
+      
+    </table>
+  </section>
+
+<!-- 6. Progressive Enhancement & Threatmoddeling -->
+  <section id="kap6">
+  
+
+    <h2>6. Threatmoddeling</h3>
+
+
+<h3>Threat Modelling & Implementierte Sicherheitsmaßnahmen</h3>
+    <p>
+      In die Frontend- und Backend-Architektur wurden folgende Sicherheitskonzepte integriert, um gängige Angriffsvektoren abzuwehren:
+    </p>
+
+    <ul class="feature-list">
+      
+      <li>
+        <strong>Schutz vor XSS (Cross-Site Scripting)</strong>
+        In der <code>src/service/render.js</code> ist Nunjucks mit <code>autoescape: true</code> konfiguriert. 
+        Bevor Variablen wie <code>{% raw %}{{ product.description }}{% endraw %}</code> gerendert werden, wandelt die Engine gefährliche Zeichen um 
+        (z.B. <code>&lt;script&gt;</code> wird zu <code>&amp;lt;script&amp;gt;</code>).
+      </li>
+
+      <li>
+        <strong>Schutz vor SQL-Injection</strong>
+        Datenbankabfragen nutzen konsequent <strong>Prepared Statements</strong> (Parameter Binding). Eingaben werden niemals direkt in den SQL-String konkateniert, sondern separat an die SQLite-Engine übergeben.
+      </li>
+
+      <li>
+        <strong>Zugriffskontrolle (RBAC)</strong>
+        Sensible Admin-Funktionen ("Bearbeiten", "Löschen") werden im Frontend mittels <code>{% raw %}{% if user.role == 'admin' %}{% endraw %}</code> ausgeblendet, wenn der Nutzer nicht berechtigt ist. Zusätzlich sind die Routen serverseitig geschützt.
+      </li>
+
+      <li>
+        <strong>Passwort-Sicherheit</strong>
+        Passwörter werden niemals im Klartext gespeichert. Wir nutzen <strong>SHA-256</strong> Hashing via Web Crypto API, bevor sie in der Datenbank landen.
+      </li>
+
+    </ul>
+
+<!-- 7. Projekttagebuch -->
+  <section id="kap7">
+    <h2>7. Projekttagebuch</h2>
+    <p>AI Zusammenfassung der til.md</p>
+
+    <h3>Grundgerüst & Templating</h3>
+    <ul>
+      <li><strong>Implementierung von Nunjucks:</strong> Einrichtung der Template-Engine. Aufteilung der HTML-Struktur in ein Basis-Layout (<code>base.html</code>) sowie Partials für Header und Footer, um Redundanzen zu vermeiden.</li>
+      <li><strong>Router-Setup:</strong> Erste Einrichtung des Routers, um statische Templates (z.B. <code>index.html</code>) über Deno auszuliefern.</li>
+      <li><strong>Rendering-Logik:</strong> Erstellung einer zentralen <code>render.js</code>, um die HTML-Antworten einheitlich zu generieren.</li>
+    </ul>
+
+    <h3>Datenbank & Dynamisierung</h3>
+    <ul>
+      <li><strong>Datenbank-Initialisierung:</strong> Erstellung der Skripte <code>db.js</code> (Verbindung), <code>model.js</code> (Abfragen) und <code>init_db.js</code> (Tabellen-Setup) für SQLite.</li>
+      <li><strong>Dynamische Inhalte:</strong> Umstellung der statischen Produktübersicht auf dynamische Daten aus der Datenbank (`model.list()`). Implementierung von Nunjucks-Schleifen zur Anzeige der Produkte.</li>
+      <li><strong>Routing-Erweiterung:</strong> Einführung dynamischer Routen (z.B. <code>/product/:id</code>) für die Detailansichten.</li>
+    </ul>
+
+    <h3>CRUD-Funktionalität (Content Management)</h3>
+    <ul>
+      <li><strong>Create & Read:</strong> Implementierung von Formularen (`product_form.html`) zum Anlegen neuer Produkte inkl. serverseitiger Validierung.</li>
+      <li><strong>Update:</strong> Wiederverwendung des Formulars für die Bearbeitungsfunktion.</li>
+      <li><strong>Delete:</strong> Hinzufügen der Lösch-Funktion im Model und Controller.</li>
+      <li><strong>Refactoring:</strong> Optimierung des Codes durch Auslagerung von Validierungslogik (`validation.js`) und Error-Handling, um den Controller schlank zu halten ("Slim Controller").</li>
+    </ul>
+
+    <h3>Warenkorb & Session-Management</h3>
+    <ul>
+      <li><strong>Datenbank-Erweiterung:</strong> Hinzufügen von Kategorien (Shirts/Hoodies) für Filterfunktionen.</li>
+      <li><strong>Session-Middleware:</strong> Entwicklung eines eigenen Session-Stores (`session.js`), der Cookies setzt und Warenkörbe im Arbeitsspeicher verwaltet.</li>
+      <li><strong>Interaktiver Warenkorb:</strong> Umbau der "Add to Cart"-Buttons auf POST-Formulare. Implementierung der Logik zum Hinzufügen, Zählen und Entfernen von Artikeln (`addToCart`, `removeCartItem`).</li>
+      <li><strong>UX-Verbesserung:</strong> Anzeige eines "Badges" im Header, das die Anzahl der Artikel im Warenkorb global auf jeder Seite anzeigt.</li>
+    </ul>
+
+    <h3>Sicherheit & Authentifizierung</h3>
+    <ul>
+      <li><strong>User-Management:</strong> Erweiterung der Datenbank um eine <code>users</code>-Tabelle mit Rollen ('admin'/'user').</li>
+      <li><strong>Hashing:</strong> Implementierung von <code>auth.js</code> zur sicheren Speicherung von Passwörtern mittels SHA-256 (Web Crypto API).</li>
+      <li><strong>Login/Register:</strong> Erstellung der Login-Logik und Registrierungs-Flows inkl. Validierung (z.B. Passwort-Übereinstimmung).</li>
+      <li><strong>Access Control (Authorization):</strong> Schutz kritischer Funktionen. Admin-Buttons ("Bearbeiten", "Löschen", "Neues Produkt") werden im Frontend ausgeblendet, wenn der Nutzer keine Admin-Rechte besitzt.</li>
+    </ul>
+
+    <h3>Refactoring & Architektur-Umbau</h3>
+    <ul>
+      <li><strong>Router Separation:</strong> Auslagerung der Routen-Konfiguration in <code>routes.js</code> zur besseren Trennung von Konfiguration und Logik ("Separation of Concerns").</li>
+      <li><strong>Modernisierung:</strong> Optimierung des Session-Managements durch Nutzung nativer `crypto.randomUUID()` und Regex für Cookie-Parsing.</li>
+      <li><strong>UI/UX Feinschliff:</strong> Verbesserung der visuellen Hierarchie für Admin-Buttons (weniger dominant, besser platziert).</li>
+      <li><strong>Dokumentation:</strong> Erstellung dieser Dokumentationsseite und Verlinkung im Footer.</li>
+    </ul>
+
+    <h3>Feedback-Reflexion & Bugfixing</h3>
+    <ul>
+      <li><strong>Analyse des Dozenten-Feedbacks:</strong> Nach einer Zwischenpräsentation wurde deutlich, dass die Dokumentation tiefer auf die "Warum"-Fragen der Architektur eingehen muss.</li>
+      <li><strong>Bugfix Warenkorb-Menge:</strong> Ein kritischer Fehler wurde behoben, bei dem die Mengenauswahl auf der Detailseite ignoriert wurde (es wurde immer nur +1 gerechnet).
+        <ul>
+          <li><em>Lösung Frontend:</em> Das <code>&lt;input&gt;</code>-Feld befand sich fälschlicherweise außerhalb des <code>&lt;form&gt;</code>-Tags.</li>
+          <li><em>Lösung Backend:</em> Umstellung des Controllers auf asynchrone Verarbeitung, um <code>formData</code> korrekt auszulesen und die dynamische Menge zu addieren.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Implementierung der Bestellabwicklung (Backend)</h3>
+    <ul>
+      <li><strong>Datenbank-Normalisierung:</strong> Um Redundanzen zu vermeiden, wurde das Datenmodell für Bestellungen auf zwei Tabellen aufgeteilt:
+        <ul>
+          <li><code>orders</code>: Speichert Kopfdaten (User, Datum, Gesamtsumme).</li>
+          <li><code>order_items</code>: Speichert die einzelnen Positionen (Produkt-Referenz, Menge, Preis zum Kaufzeitpunkt).</li>
+        </ul>
+      </li>
+      <li><strong>Transaktions-Sicherheit:</strong> Implementierung der <code>createOrder</code>-Methode im Model. Da der SQLite-Treiber keine einfache Transaction-API bot, wurde dies mittels manueller SQL-Befehle (<code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>) gelöst, um atomare Speicherungen zu garantieren.</li>
+      <li><strong>Rounding-Fix:</strong> Behebung von Floating-Point-Fehlern bei der Preissumme (z.B. 19.990000002) durch explizites Runden vor dem Speichern.</li>
+    </ul>
+
+    <h3>Gast-Checkout & Adressdaten</h3>
+    <ul>
+      <li><strong>Konzept "Gastbestellung":</strong> Um den Kaufzwang ohne Account zu ermöglichen, wurde der Checkout-Prozess erweitert. Statt direkt zu kaufen, wird der Nutzer nun auf ein Zwischenformular (<code>checkout.html</code>) geleitet.</li>
+      <li><strong>Datenbank-Erweiterung:</strong> Die Tabelle <code>orders</code> wurde um Felder für Versandinformationen erweitert (Vorname, Nachname, Adresse, PLZ, Ort, E-Mail).</li>
+      <li><strong>Routing & Controller:</strong> Einführung neuer Routen für den Checkout-Prozess (<code>GET /checkout</code> für das Formular, <code>POST /checkout/complete</code> für den Abschluss).</li>
+    </ul>
+
+    <h3>Validierung & UX-Feinschliff</h3>
+    <ul>
+      <li><strong>Erweiterte Validierung:</strong> Hinzufügen spezifischer Checks für Adressdaten, insbesondere eine Regex-Prüfung für das Format der Postleitzahl (4-5 Ziffern).</li>
+      <li><strong>Visuelles Feedback:</strong> Das Checkout-Formular wurde so angepasst, dass fehlerhafte Felder (z.B. fehlender Name oder falsche PLZ) nach dem Reload rot umrandet bleiben und die bisherigen Eingaben nicht verloren gehen (<code>value="{% raw %}{{ formData... }}{% endraw %}"</code>).</li>
+      <li><strong>Session-Hygiene:</strong> Anpassung der Logout-Funktion, sodass neben dem User-Logout auch der Warenkorb in der Session explizit geleert wird.</li>
+    </ul>
+
+  </section>
+
+<!-- 8. Herausforderungen & Lösungen -->
+  <section id="kap8">
+    <h2>8. Herausforderungen & Lösungen</h2>
+
+    <h3>Reflexion: Vorkenntnisse und Lernkurve</h3>
+    <p>Da MVC und Nunjucks in den Laboren bereits intensiv behandelt wurden, hatte ich bei der Erstellung der Seite deutlich weniger Probleme als erwartet.
+
+    <h3>Problem: Unzureichende Absicherung von Admin-Routen (Broken Access Control)</h3>
+    <p>
+      Als ich einen Freund die Seite testen ließ, fand dieser Folgendes heraus: Wenn man als Admin eingeloggt ist, die URL zur Bearbeitung <code>(/product/:id/edit)</code> aufruft, sich ausloggt und die URL danach wieder eingibt, erhält man trotzdem Zugriff. Er konnte also auf alle Admin-URLS als Gast zugreifen.</p>
+
+    <h4>Ansatz 1: Redundante Prüfung im Controller</h4>
+    <p>
+ Der erste Lösungsansatz war, in jeder Funktion des Controllers zu prüfen, ob der User eingeloggt ist und die Admin-Rolle besitzt. 
+    </p>
+
+    <pre><code>/* Beispiel für redundanten Code im Controller (Ansatz 1) */
+
+// Funktion 1: Löschen
+export const removeProduct = (ctx, id) => {
+  // Sicherheits-Check
+  if (!ctx.session.user || ctx.session.user.role !== 'admin') {
+     ctx.status = 303; ctx.headers.set("Location", "/login"); return;
+  }
+  model.remove(id);
+  // ...
+};
+
+// Funktion 2: Formular anzeigen
+export const addProductPage = (ctx) => {
+  // Der gleiche Check nochmal...
+  if (!ctx.session.user || ctx.session.user.role !== 'admin') {
+     ctx.status = 303; ctx.headers.set("Location", "/login"); return;
+  }
+  renderPage(ctx, "product_form.html", ...);
+};
+
+// Funktion 3: Speichern
+export const createProduct = async (ctx) => {
+  // Und noch einmal...
+  if (!ctx.session.user || ctx.session.user.role !== 'admin') {
+     ctx.status = 303; ctx.headers.set("Location", "/login"); return;
+  }
+  // ... eigentliche Logik
+};</code></pre>
+
+    <h4>Ansatz 2: Zentrale "Middleware" im Router (Finale Lösung)</h4>
+    <p>
+      Um den Controller sauber zu halten, wurde die Sicherheitslogik in den Router verlagert. In der Datei <code>routes.js</code> erhielten schützenswerte Routen die Eigenschaft <code>role: 'admin'</code>. Der <code>router.js</code> prüft nun zentral vor jedem Aufruf eines Controllers, ob die Route geschützt ist und ob der User die nötigen Rechte besitzt.
+    </p>
+    
+<h3>Herausforderung: Der Controller wurde zu groß und unübersichtlich</h3>
+    <p>
+      Zu Beginn des Projekts wurde fast die gesamte Logik (Datenbank-Abfragen, HTML-Erstellung, Prüfung von Eingaben) direkt in die Controller-Funktionen geschrieben.
+      Als neue Funktionen wie der Warenkorb und der Login hinzukamen, wurde die Datei <code>controller.js</code> extrem lang. Es wurde schwierig, den Überblick zu behalten, und viel Code musste an mehreren Stellen doppelt geschrieben werden.
+    </p>
+    <p>
+      <strong>Lösung: Aufteilung des Codes (Refactoring)</strong><br>
+      Um den Code sauber und wartbar zu halten, wurden Aufgaben in eigene Dateien ausgelagert, damit der Controller sich nur noch auf den Ablauf konzentrieren kann:
+    </p>
+    <ul style="margin-top: 10px;">
+      <li>
+        <strong>Schritt 1 - Rendering:</strong> Die Erstellung der HTML-Seiten wurde in die Datei <code>service/render.js</code> verschoben. Das hat den großen Vorteil, dass Elemente, die auf jeder Seite zu sehen sind (wie der Warenkorb-Zähler oder der Login-Status), zentral an einer Stelle eingefügt werden. Man muss sich im Controller nicht mehr darum kümmern.
+      </li>
+      <li>
+        <strong>Schritt 2 - Validierung:</strong> Die Überprüfung von Formulardaten bestand anfangs aus vielen verschachtelten If-Abfragen direkt im Controller. Diese Logik wurde in die <code>service/validation.js</code> ausgelagert. Der Controller ruft diese nur noch auf und bekommt die sauberen Daten zurück. Das macht den Code viel kürzer und lesbarer.
+      </li>
+      <li>
+        <strong>Schritt 3 - Routing:</strong> Die Datei <code>router.js</code> war anfangs unübersichtlich, weil dort sowohl die Liste der URLs als auch die Programmierlogik standen. Dies wurde getrennt: Die Liste der Pfade ("Welche URL führt wohin?") steht jetzt übersichtlich in <code>routes.js</code>, während der Router selbst nur noch diese Liste abarbeitet.
+      </li>
+    </ul>
+
+    <h4>Code-Vergleich: Controller (src/pages/controller.js)</h4>
+    
+    <p><strong>Vorher (Statisch & Synchron):</strong></p>
+    <pre><code>/* Artikel hinzufügen (ALT) */
+export const addToCart = (ctx, id) => {
+  const product = model.get(id);
+  
+  if (product) {
+    const cart = ctx.session.cart;
+    const existingItem = cart.items.find(item => item.product.id == id);
+    
+    if (existingItem) {
+      existingItem.quantity += 1; // Hier lag der Fehler
+    } else {
+      cart.items.push({
+        product: product,
+        quantity: 1 // FEHLER: Startet immer mit 1
+      });
+    }
+  }
+
+  ctx.status = 303;
+  ctx.headers.set("Location", "/cart.html");
+};</code></pre>
+
+    <p><strong>Nachher (Dynamisch & Asynchron):</strong></p>
+    <pre><code>/* Artikel hinzufügen (NEU) */
+export const addToCart = async (ctx, id) => { // WICHTIG: async
+  const product = model.get(id);
+  
+  if (product) {
+    // 1. Daten aus dem Request lesen
+    const body = await ctx.request.formData();
+    let quantity = parseInt(body.get("menge"));
+    
+    // Fallback, falls leer oder ungültig
+    if (!quantity || quantity < 1) quantity = 1;
+
+    const cart = ctx.session.cart;
+    const existingItem = cart.items.find(item => item.product.id == id);   
+    
+    if (existingItem) {
+      existingItem.quantity += quantity; // Addiert jetzt die echte Menge
+    } else {
+      cart.items.push({
+        product: product,
+        quantity: quantity
+      });
+    }
+  }
+
+  ctx.status = 303;
+  ctx.headers.set("Location", "/cart.html");
+};</code></pre>
+  </section>
+
+ <!-- 9. Aufgabenteilung -->
+  <section id="kap9">
+    <h2>9. Aufgabenteilung</h2>
+    <p>
+      Das Projekt wurde als <strong>Einzelarbeit</strong> umgesetzt. Alle Phasen der Entwicklung – von der Konzeption bis zum Deployment – lagen in meiner Verantwortung.
+    </p>
+    <p><strong>Die Tätigkeitsfelder umfassten:</strong></p>
+    <ul>
+      <li>
+        <strong>Konzeption:</strong> Planung der Features und Entwurf des Datenmodells.
+      </li>
+      <li>
+        <strong>Backend-Architektur:</strong> Aufbau des MVC-Patterns mit Deno, Implementierung der Datenbank (SQLite), Entwicklung des Session-Managements und der Sicherheitslogik (Auth-Service, Hashing).
+      </li>
+      <li>
+        <strong>Frontend-Entwicklung:</strong> Erstellung der Nunjucks-Templates und Sicherstellung der Funktionalität ohne JavaScript (Progressive Enhancement).
+      </li>
+      <li>
+        <strong>Qualitätssicherung & Dokumentation:</strong> Testen der Sicherheitslücken (SQLi/XSS), Refactoring des Codes und Verfassen dieser Projektdokumentation.
+      </li>
+    </ul>
+
+
+  </section>
+
+<!-- 10. Kolophon -->
+  <section id="kap10">
+    <h2>10. Kolophon & Ressourcen</h2>
+    <p>Für die Erstellung der Anwendung wurden folgende Ressourcen und Quellen verwendet:</p>
+    
+    <h3>Technologie-Stack</h3>
+    <ul>
+      <li>Laufzeitumgebung: <strong>Deno</strong></li>
+      <li>Datenbank: <strong>SQLite</strong></li>
+      <li>Template Engine: <strong>Nunjucks</strong></li>
+    </ul>
+
+    <h3>Bildnachweis & Grafiken</h3>
+    <ul>
+      <li><strong>Kleidungs-Designs & Logo:</strong> Alle grafischen Designs und das "Trippy Troopers"-Logo wurden von Leonie Deuschle entworfen. Die Bildrechte liegen bei ihr.</li>
+      <li><strong>Produkt-Mockups:</strong> Erstellt mit Vorlagen von <a href="https://www.freepik.com/" target="_blank">freepik.com</a> (lizenzfrei verwendbar).</li>
+      <li><strong>Portraits (About-Seite):</strong> Da keine realen Fotos verwendet werden sollten, wurden lizenzfreie Bilder von <a href="https://pixabay.com" target="_blank">Pixabay.com</a> genutzt (Links siehe Kollophon der Website).</li>
+    </ul>
+
+<h3>Code-Referenzen & Links</h3>
+<p><strong>Passwort-Hashing (Crypto API)</strong></p>
+    <ul>
+      <li>
+        <strong>Deno Standard Library (@std/crypto)</strong><br>
+        <a href="https://jsr.io/@std/crypto" target="_blank">https://jsr.io/@std/crypto</a>
+      </li>
+      <li>
+        <strong>Deno Beispiel-Skript</strong><br>
+        <a href="https://github.com/denoland/docs/blob/main/examples/scripts/hashing.ts" target="_blank">https://github.com/denoland/docs/.../hashing.ts</a>
+      </li>
+      <li>
+        <strong>MDN Web Docs (SubtleCrypto)</strong><br>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank">https://developer.mozilla.org/.../SubtleCrypto/digest</a>
+      </li>
+    </ul>
+        
+<p><strong>Controller & Formular-Verarbeitung</strong></p>
+    <ul>
+      <li>
+        <strong>MDN: Object.fromEntries</strong><br>
+        <a href="https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries" target="_blank">https://developer.mozilla.org/.../Object/fromEntries</a>
+      </li>
+      <li>
+        <strong>MDN: FormData API</strong><br>
+        <a href="https://developer.mozilla.org/de/docs/Web/API/FormData" target="_blank">https://developer.mozilla.org/.../API/FormData</a>
+      </li>
+      <li>
+        <strong>Vorlesung: Formulare</strong><br>
+        Tobias Hiep, Folie 50+
+      </li>
+      <li>
+        <strong>MDN: HTTP Status Codes</strong><br>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank">https://developer.mozilla.org/.../HTTP/Reference/Status</a>
+      </li>
+    </ul>
+
+  <p><strong>Session Management & Cookies</strong></p>
+    <ul>
+      <li>
+        <strong>Deno Docs: Crypto.randomUUID</strong><br>
+        <a href="https://docs.deno.com/api/web/~/Crypto.randomUUID" target="_blank">https://docs.deno.com/.../Crypto.randomUUID</a>
+      </li>
+      <li>
+        <strong>Video: youtube.com/watch?v=GihQAC1I39Q Erklärung Cookies & Sessions</strong><br>
+        <a href="https://www.youtube.com/watch?v=GihQAC1I39Q" target="_blank">Youtube: Cookies & Sessions (Erklärung)</a>
+      </li>
+      <li>
+        <strong>Video: youtube.com/watch?v=UBUNrFtufWo Vergleich Sessions & Tokens</strong><br>
+        <a href="https://www.youtube.com/watch?v=UBUNrFtufWo" target="_blank">Youtube: Sessions vs. Tokens</a>
+      </li>
+    </ul>
+
+    <p><strong>Templating (Nunjucks)</strong></p>
+    <ul>
+      <li>
+        <strong>Vorlesung: Templating</strong><br>
+        Tobias Hiep, Vorlesung 07 (Folie 45 ff.)
+      </li>
+      <li>
+        <strong>Offizielle Dokumentation (Mozilla)</strong><br>
+        <a href="https://mozilla.github.io/nunjucks/templating.html" target="_blank">https://mozilla.github.io/nunjucks/templating.html</a>
+      </li>
+    </ul>
+
+    <p><strong>Architektur (MVC)</strong></p>
+    <ul>
+      <li>
+        <strong>Vorlesung: Model-View-Controller</strong><br>
+        Tobias Hiep, Vorlesung 05 (05-MCV.pdf)
+      </li>
+      <li>
+        <strong>MDN Web Docs: MVC Architecture</strong><br>
+        <a href="https://developer.mozilla.org/en-US/docs/Glossary/MVC" target="_blank">https://developer.mozilla.org/.../MVC</a>
+      </li>
+    </ul>
+  
+    <p><strong>HTTP Status Codes</strong></p>
+    <ul>
+      <li>
+        <strong>MDN Web Docs: HTTP Response Status Codes</strong><br>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank">https://developer.mozilla.org/.../Status</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 11. Erklärung -->
+  <section id="kap11">
+    <h2>11. Erklärung zu Nutzungsrechten</h2>
+    <p>
+      Hiermit erklären ich, dass ich die vorliegende Arbeit selbstständig verfasst und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt haben. 
+    </p>
+    <p>
+      Die verwendeten Bilder sind entweder lizenzfrei (Freepik, Pixabay) oder wurden eigens für dieses Projekt entworfen (Designs von Leonie Deuschle). 
+      Ich räume der Hochschule das Recht ein, die Arbeit zu Prüfungszwecken zu speichern und zu verarbeiten.
+    </p>
+    <br><br>
+    <div style="display: flex; gap: 50px;">
+        <div>
+          <p>Daniel Klessa</p>
+            <p>__________________________</p>
+            
+        </div>
+        <div>
+        </div>
+    </div>
+    <p style="margin-top: 20px;">[Heide, 4.01.2026]</p>
+  </section>
+
+</div>
+
+{% endblock %}

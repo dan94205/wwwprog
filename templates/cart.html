@@ -1,0 +1,96 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Warenkorb - TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+
+<div class="CartContainer">
+  <h1>Artikel in deinem Warenkorb</h1>
+  <hr class="solid" />
+
+  {# Fehleranzeige (falls z.B. Checkout fehlschlägt) #}
+  {% if error %}
+    <div style="background-color: #ffe6e6; color: red; padding: 10px; margin-bottom: 20px; border: 1px solid red; border-radius: 5px;">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  {# Prüfung: Ist der Warenkorb leer? #}
+  {% if cart.items.length > 0 %}
+    
+    {# Schleife durch alle Artikel im Warenkorb #}
+    {% for item in cart.items %}
+    <div class="CartInfoContainer">
+      <div class="CartItem">
+        <!-- Bild (Link zum Produkt) -->
+        <div class="CartImageContainer">
+          <a href="/product/{{ item.product.id }}">
+            <img
+              class="newReleaseImage"
+              src="{{ item.product.imageBack }}" 
+              alt="{{ item.product.name }}"
+            />
+          </a>
+        </div>
+
+        <!-- Infos -->
+        <div class="CartItemInfo">
+          <div class="CartPriceInfo">
+            <a href="/product/{{ item.product.id }}" style="text-decoration: none; color: inherit;">
+              <h2 class="Title">{{ item.product.name }}</h2>
+            </a>
+            <!-- Berechnung Preis * Menge -->
+            <h2 class="NotFinalPrice">{{ (item.product.price * item.quantity).toFixed(2) }}€</h2>
+          </div>
+          
+          <p>Kategorie: {{ item.product.category }}</p>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <p>Einzelpreis: {{ item.product.price.toFixed(2) }}€</p>
+            <p>Menge: {{ item.quantity }}</p>
+          </div>
+
+          <!-- Löschen Button -->
+          <form action="/cart/remove/{{ item.product.id }}" method="POST" style="margin-top: 10px;">
+             <button type="submit" style="font-size: 0.8rem; background: none; border: none; color: red; cursor: pointer; padding: 0;">
+                Entfernen
+             </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <hr class="solid" />
+    {% endfor %}
+
+    <!-- Zusammenfassung & Checkout -->
+    <div class="CheckoutInfo">
+      <div class="PriceTotal">
+        <div class="PriceTexts">
+          <p>Zwischensumme</p>
+          <p>Lieferkosten</p>
+          <p class="FinalPrice">Gesamtsumme</p>
+        </div>
+        <div class="PriceNumbers">
+          <p>{{ cart.subtotal.toFixed(2) }}€</p>
+          <p>{{ cart.shipping.toFixed(2) }}€</p>
+          <p class="FinalPrice">{{ cart.total.toFixed(2) }}€</p>
+        </div>
+      </div>
+      
+      <!-- Link zur Kasse (statt direkt kaufen) -->
+      <a href="/checkout" style="text-decoration: none; display: block; margin-top: 20px;">
+          <button type="button" style="width: 100%; cursor: pointer;">Zur Kasse</button>
+      </a>
+
+    </div>
+
+  {% else %}
+    <!-- Leerer Warenkorb -->
+    <div style="text-align: center; padding: 50px;">
+      <h2>Dein Warenkorb ist leer.</h2>
+      <p>Schau dich doch mal bei unseren <a href="/productgrid.html" style="text-decoration: underline;">Produkten</a> um!</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

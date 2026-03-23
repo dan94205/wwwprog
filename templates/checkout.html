@@ -1,0 +1,117 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Kasse | TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+<div class="mainContainer" style="max-width: 600px; margin: 40px auto; padding: 20px;">
+  
+  <h1 style="margin-bottom: 20px; color: black;">Kasse</h1>
+  
+  <!-- Allgemeine Fehlermeldung (nur bei Systemfehlern, nicht bei Validierung) -->
+  {% if error and not errors %}
+    <div style="background-color: #ffe6e6; color: red; padding: 10px; margin-bottom: 20px; border: 1px solid red; border-radius: 5px;">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <!-- Zusammenfassung -->
+  <div style="background: #f9f9f9; padding: 15px; margin-bottom: 30px; border-radius: 8px; border: 1px solid #eee;">
+    <h3 style="margin-top: 0; color: var(--SecondaryColor);">Summe: {{ cart.total.toFixed(2) }} €</h3>
+    <p style="margin: 0; color: gray;">{{ cart.items.length }} Artikel im Warenkorb</p>
+  </div>
+
+  <form action="/checkout/complete" method="POST">
+    
+    <h3 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; color: black;">Rechnungs- & Lieferadresse</h3>
+    
+    <!-- Vorname / Nachname -->
+    <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+      <div style="flex: 1;">
+        <label style="display:block; font-weight: bold; font-size: 0.9rem;">Vorname*</label>
+        <input 
+          type="text" 
+          name="first_name" 
+          value="{{ formData.first_name }}" 
+          required 
+          style="width: 100%; padding: 10px; border-radius: 4px; 
+                 border: 1px solid {% if errors.firstName %}red{% else %}#ccc{% endif %};"
+        >
+        {% if errors.firstName %}<small style="color:red;">{{ errors.firstName }}</small>{% endif %}
+      </div>
+      <div style="flex: 1;">
+        <label style="display:block; font-weight: bold; font-size: 0.9rem;">Nachname*</label>
+        <input 
+          type="text" 
+          name="last_name" 
+          value="{{ formData.last_name }}" 
+          required 
+          style="width: 100%; padding: 10px; border-radius: 4px;
+                 border: 1px solid {% if errors.lastName %}red{% else %}#ccc{% endif %};"
+        >
+        {% if errors.lastName %}<small style="color:red;">{{ errors.lastName }}</small>{% endif %}
+      </div>
+    </div>
+
+    <!-- E-Mail -->
+    <div style="margin-bottom: 15px;">
+      <label style="display:block; font-weight: bold; font-size: 0.9rem;">E-Mail Adresse*</label>
+      <input 
+        type="email" 
+        name="email" 
+        value="{{ formData.email or user.email }}" 
+        required 
+        style="width: 100%; padding: 10px; border-radius: 4px;
+               border: 1px solid {% if errors.email %}red{% else %}#ccc{% endif %};"
+      >
+      {% if errors.email %}<small style="color:red;">{{ errors.email }}</small>{% endif %}
+    </div>
+
+    <!-- Straße -->
+    <div style="margin-bottom: 15px;">
+      <label style="display:block; font-weight: bold; font-size: 0.9rem;">Straße & Hausnummer*</label>
+      <input 
+        type="text" 
+        name="address" 
+        value="{{ formData.address }}" 
+        required 
+        style="width: 100%; padding: 10px; border-radius: 4px;
+               border: 1px solid {% if errors.address %}red{% else %}#ccc{% endif %};"
+      >
+      {% if errors.address %}<small style="color:red;">{{ errors.address }}</small>{% endif %}
+    </div>
+
+    <!-- PLZ / Ort -->
+    <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+      <div style="flex: 1;">
+        <label style="display:block; font-weight: bold; font-size: 0.9rem;">PLZ*</label>
+        <input 
+          type="text" 
+          name="zip_code" 
+          value="{{ formData.zip_code }}" 
+          required 
+          style="width: 100%; padding: 10px; border-radius: 4px;
+                 border: 1px solid {% if errors.zipCode %}red{% else %}#ccc{% endif %};"
+        >
+        {% if errors.zipCode %}<small style="color:red;">{{ errors.zipCode }}</small>{% endif %}
+      </div>
+      <div style="flex: 2;">
+        <label style="display:block; font-weight: bold; font-size: 0.9rem;">Ort*</label>
+        <input 
+          type="text" 
+          name="city" 
+          value="{{ formData.city }}" 
+          required 
+          style="width: 100%; padding: 10px; border-radius: 4px;
+                 border: 1px solid {% if errors.city %}red{% else %}#ccc{% endif %};"
+        >
+        {% if errors.city %}<small style="color:red;">{{ errors.city }}</small>{% endif %}
+      </div>
+    </div>
+
+    <button type="submit" style="background: var(--SecondaryColor, black); color: white; padding: 15px 30px; font-size: 1.1rem; border: none; cursor: pointer; width: 100%; border-radius: 8px; font-weight: bold;">
+      Kostenpflichtig bestellen
+    </button>
+
+  </form>
+</div>
+{% endblock %}

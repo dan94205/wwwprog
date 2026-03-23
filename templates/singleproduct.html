@@ -1,0 +1,129 @@
+{% extends "layout/base.html" %}
+{% block title %}{{ product.name }} | TRIPPY TROOPERS{% endblock %}
+
+{% block content %}
+     <div class="ProductContainer">
+        
+        <!-- Bildergalerie -->
+        <div class="ProductImageGallerie">
+          <div class="ProductGallerieImageContainer">
+            <img
+              class="ProductGallerieImage"
+              src="{{ product.image }}"
+              alt="{{ product.name }} - Ansicht 1"
+            />
+          </div>
+          <div class="ProductGallerieImageContainer">
+            <img
+              class="ProductGallerieImage"
+              src="{{ product.image }}"
+              alt="{{ product.name }} - Ansicht 2"
+            />
+          </div>
+          <div class="ProductGallerieImageContainer">
+            <img
+              class="ProductGallerieImage"
+              src="{{ product.image }}"
+              alt="{{ product.name }} - Ansicht 3"
+            />
+          </div>
+        </div>
+
+        <!-- Hauptbild -->
+        <div class="ProductImageElement">
+          <img
+            class="ProductImage"
+            src="{{ product.image }}"
+            alt="{{ product.name }}"
+          />
+        </div>
+
+        <!-- Rechte Spalte: Beschreibung & Aktionen -->
+        <div class="ProductDescription">
+          
+          {% if user and user.role == 'admin' %}
+            <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px;">
+                <a href="/product/{{ product.id }}/edit" style="text-decoration: none; color: #555; font-size: 0.8rem; border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; background: #f9f9f9;">
+                    ✎ Bearbeiten
+                </a>
+                
+                <form action="/product/{{ product.id }}/delete" method="POST" style="margin: 0;">
+                    <button type="submit" 
+                            onclick="return confirm('Wirklich löschen? Das kann nicht rückgängig gemacht werden.')" 
+                            style="background: none; border: 1px solid #ffcccc; color: darkred; font-size: 0.8rem; padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+                        🗑 Löschen
+                    </button>
+                </form>
+            </div>
+          {% endif %}
+          <!-- ENDE ADMIN TOOLS -->
+
+          <div class="ProductDescriptionText">
+            
+            <h1>{{ product.name }}</h1>
+            
+            <h2 class="Price">{{ product.price.toFixed(2) }} €</h2>
+            
+            <p>
+              {{ product.description }}
+            </p>
+            
+            <!-- Platzhalter Infos -->
+            <p>Farbe: &emsp; Standard</p>
+            <p>Größe:</p>
+          </div>
+
+          <!-- Größenauswahl (Platzhalter) -->
+          <div class="SizeSelect">
+            <div class="size-button">
+              <input type="radio" id="size-s" name="size" checked />
+              <label for="size-s">S</label>
+            </div>
+            <div class="size-button">
+              <input type="radio" id="size-m" name="size" />
+              <label for="size-m">M</label>
+            </div>
+            <div class="size-button">
+              <input type="radio" id="size-l" name="size" />
+              <label for="size-l">L</label>
+            </div>
+            <div class="size-button">
+              <input type="radio" id="size-xl" name="size" />
+              <label for="size-xl">XL</label>
+            </div>
+          </div>
+
+          <!-- Mengenauswahl -->
+<form action="/cart/add/{{ product.id }}" method="POST">
+            
+            <!-- Mengenauswahl -->
+            <div class="AmountSelect">
+              <p>Menge:</p>
+              <input
+                type="number"
+                id="amount"
+                name="menge" 
+                value="1"
+                min="1"
+                max="100"
+                aria-label="Menge"
+              />
+            </div>
+              
+          <!-- Kaufen Button -->
+          <div class="BuyButtons">
+            <form action="/cart/add/{{ product.id }}" method="POST">
+                <button type="submit">Add to cart</button>
+            </form>
+          </div>
+
+          <!-- Link zurück zur Übersicht -->
+          <div style="margin-top: 20px;">
+            <a href="/productgrid.html" style="text-decoration: none; color: black; font-size: 0.9em;">
+                ← Zurück zur Übersicht
+            </a>
+          </div>
+
+        </div>
+      </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+/* Hide the default radio button */
+.size-button input[type="radio"] {
+  display: none;
+}
+
+/* Style for the label/button */
+.size-button label {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #ccc;
+  border: none;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Style for the selected label/button */
+.size-button input[type="radio"]:checked + label {
+  background-color: #00aaff;
+}
+
+.SizeSelect {
+  display: grid;
+  grid-auto-flow: column;
+}
+
+.BuyButtons {
+  display: grid;
+  grid-auto-flow: column;
+}
